@@ -1,0 +1,9 @@
+a {
+    text-decoration: none;
+}
+
+.img-thumnail {
+    max-width: 100%;   /* prevent overflow */
+    height: auto;      /* keep aspect ratio */
+    display: block;    /* no inline gap */
+}

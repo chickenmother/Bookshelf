@@ -1,0 +1,15 @@
+{% if page_obj.has_other_pages %}
+    <ul class="list-unstyled m-0 d-flex justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="mx-2"><a href="?page={{ page_obj.previous_page_number }}">&lt;&lt; 前へ</a></li>
+        {% else %}
+            <li class="mx-2 text-muted">&lt;&lt; 前へ</li>
+        {% endif %}
+
+        {% if page_obj.has_next %}
+            <li class="mx-2"><a href="?page={{ page_obj.next_page_number }}">次へ &gt;&gt;</a></li>
+        {% else %}
+            <li class="mx-2 text-muted">次へ &gt;&gt;</li>
+        {% endif %}
+    </ul>
+{% endif %}

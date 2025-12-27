@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}アカウント作成{% endblock %}
+{% block h1 %}アカウント作成{% endblock %}
+{% block content %}
+    <form method='POST' class="p-4 m-4 bg-light border border-success rounded form-group">
+        {% csrf_token %}
+        <input type="post" name='username' class="form-control" placeholder="ユーザーID">
+        <input type="password" name='password1' class="form-control" placeholder="パスワード">
+        <input type="password" name='password2' class="form-control" placeholder="パスワード確認">
+        <small class="mb-2 d-block text-start ">パスワードは8文字以上設定してください。</small>
+        {% if form.errors %}
+            <span class="text-danger">利用できないユーザーIDやパスワードの可能性があります。入力の内容を確認ください。</span>
+        {% endif %}
+        <button type="submit" class="btn btn-primary mt-2">アカウント作成</button>
+    </form>
+{% endblock content %}
